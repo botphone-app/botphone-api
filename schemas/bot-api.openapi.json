@@ -1,0 +1,6204 @@
+{
+  "components": {
+    "schemas": {
+      "ActIn": {
+        "properties": {
+          "action": {
+            "enum": [
+              "tap",
+              "swipe",
+              "key",
+              "back",
+              "type",
+              "launch",
+              "stop",
+              "open_link",
+              "open_file"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "activity": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "launch only: an activity of `package`, e.g. '.ui.activity.SplashActivity' or the full class name; default = its launcher activity",
+            "title": "Activity"
+          },
+          "box": {
+            "anyOf": [
+              {
+                "items": {},
+                "maxItems": 4,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "swipe with direction: [left, top, right, bottom] in pixels to fling across instead of the whole screen (an element's bounds)",
+            "title": "Box"
+          },
+          "count": {
+            "default": 1,
+            "description": "tap only: 2 = a double tap (verified once, after both taps)",
+            "maximum": 2.0,
+            "minimum": 1.0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "direction": {
+            "anyOf": [
+              {
+                "enum": [
+                  "left",
+                  "right",
+                  "up",
+                  "down"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "swipe only, instead of x, y, x2, y2: the tested page-turn fling the way the finger moves (200 ms across the middle, 88% -> 12% of the width; 78% -> 22% of the height for up / down)",
+            "title": "Direction"
+          },
+          "expect_sig": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "pattern": "^sg_[0-9a-f]{16}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "tap, swipe, key, back, type: a sig from screen_read, look or a verified action. If the screen no longer matches it (or a person took over since), nothing is pressed: 409 screen_changed with the new sig. Optional; without it nothing is checked",
+            "title": "Expect Sig"
+          },
+          "hold_ms": {
+            "anyOf": [
+              {
+                "maximum": 10000.0,
+                "minimum": 300.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "tap: a long press of this long; swipe: a drag (press, hold this long, then move to x2, y2 over ms)",
+            "title": "Hold Ms"
+          },
+          "intent": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "optional: what you are doing, in a few plain words (at most 120 characters are kept), shown to the owner on the live view as your own words and kept in the audit log, e.g. 'opening Nov 25'. Never put typed text, passwords or codes here",
+            "title": "Intent"
+          },
+          "key": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Key"
+          },
+          "ms": {
+            "default": 300,
+            "maximum": 10000.0,
+            "minimum": 1.0,
+            "title": "Ms",
+            "type": "integer"
+          },
+          "package": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Package"
+          },
+          "path": {
+            "anyOf": [
+              {
+                "maxLength": 1024,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "open_file: a file under the allowlisted folders (one the bot put there or any file it may read); safe document and media types only",
+            "title": "Path"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "optional: a few words on why, shown to the owner next to your avatar on the live screen (e.g. 'opening Photos')",
+            "title": "Reason"
+          },
+          "share": {
+            "default": false,
+            "description": "open_file: send the file to `package` (a share) instead of viewing it; then package is required",
+            "title": "Share",
+            "type": "boolean"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "the text to type: any language and emoji (no control characters); non-ASCII needs the phone's typing helper (501 unicode_typing_unavailable without it)",
+            "title": "Text"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "open_link: http(s) or an app's own link (its scheme); tel:, sms:, mailto:, intent: and the like are refused",
+            "title": "Url"
+          },
+          "verify": {
+            "default": false,
+            "description": "tap, swipe, key, back, type: look at the screen before and after (up to ~4 s) and answer changed=true/false with seen_in (never acts twice). changed=false: look before acting again (a second tap on a grid item unselects it). Not tap: also sig (the look after, for screen_wait changed_from)",
+            "title": "Verify",
+            "type": "boolean"
+          },
+          "x": {
+            "anyOf": [
+              {
+                "maximum": 10000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X"
+          },
+          "x2": {
+            "anyOf": [
+              {
+                "maximum": 10000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X2"
+          },
+          "y": {
+            "anyOf": [
+              {
+                "maximum": 10000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Y"
+          },
+          "y2": {
+            "anyOf": [
+              {
+                "maximum": 10000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Y2"
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "title": "ActIn",
+        "type": "object"
+      },
+      "BusyLeaseIn": {
+        "properties": {
+          "reason": {
+            "default": "",
+            "description": "short plain words shown in the deploy wait, e.g. 'evening sync'",
+            "maxLength": 80,
+            "title": "Reason",
+            "type": "string"
+          },
+          "ttl_s": {
+            "default": 1800,
+            "description": "seconds until it ends by itself (60-7200; POST again to renew)",
+            "maximum": 7200.0,
+            "minimum": 60.0,
+            "title": "Ttl S",
+            "type": "integer"
+          }
+        },
+        "title": "BusyLeaseIn",
+        "type": "object"
+      },
+      "CheckIn": {
+        "properties": {
+          "inputs": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inputs"
+          },
+          "keep": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "keep the replay's copies on the phone (default: trashed at once; its files are handed off encrypted with signed links either way)",
+            "title": "Keep"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "publish": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "true: go live when it passes in full (unless it adds a risky power: then the owner's OK); false: never publish (it stays ready). Not given: a bot's check does not publish, a person's check does",
+            "title": "Publish"
+          },
+          "side_effects": {
+            "default": false,
+            "description": "true: also run the steps that send, post, pay or delete (default: skipped, reported as skipped: side_effect; a check that skipped some is short)",
+            "title": "Side Effects",
+            "type": "boolean"
+          }
+        },
+        "title": "CheckIn",
+        "type": "object"
+      },
+      "ClipIn": {
+        "properties": {
+          "intent": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "optional: what it is for, in a few plain words (shown to the owner on the live view and kept in the audit log)",
+            "title": "Intent"
+          },
+          "text": {
+            "description": "the text to put on the clipboard (any language; line breaks and tabs allowed, no other control characters); \"\" empties the clipboard",
+            "maxLength": 4000,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "ClipIn",
+        "type": "object"
+      },
+      "DoIn": {
+        "description": "A live command: the same vocabulary (and the same code, selfserve/botphone_task.py) as a saved task's steps.",
+        "properties": {
+          "contains": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contains"
+          },
+          "direction": {
+            "anyOf": [
+              {
+                "enum": [
+                  "down",
+                  "up"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction"
+          },
+          "do": {
+            "enum": [
+              "scroll_until",
+              "wait_for_screen",
+              "tap_id",
+              "dismiss"
+            ],
+            "title": "Do",
+            "type": "string"
+          },
+          "expect_sig": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "pattern": "^sg_[0-9a-f]{16}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "tap_id only: as /act's expect_sig (409 screen_changed, nothing tapped, when the screen moved on)",
+            "title": "Expect Sig"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "maxLength": 160,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "a resource id (with or without the package:id/ part)",
+            "title": "Id"
+          },
+          "in": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "tap_id / scroll_until: only elements inside one section count: {container: selector, nth} or {heading: selector, until: selector, nth}; a selector is {id | id_re, text | text_re, desc | desc_re}. The same as a step's in",
+            "title": "In"
+          },
+          "intent": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "a few plain words on what this step is for; give the same intent to the step when the bot submits its list",
+            "title": "Intent"
+          },
+          "max_swipes": {
+            "anyOf": [
+              {
+                "maximum": 30.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Swipes"
+          },
+          "nth": {
+            "anyOf": [
+              {
+                "maximum": 50.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nth"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "rules": {
+            "anyOf": [
+              {
+                "items": {},
+                "maxItems": 10,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "known popups to dismiss while it works: [{id | text | desc: what to tap} | {screen, key: BACK}]",
+            "title": "Rules"
+          },
+          "screen": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "wait_for_screen: the activity, e.g. AlbumActivity",
+            "title": "Screen"
+          },
+          "system_dialogs": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "false: leave Android's permission dialogs alone. By default one that shows is answered Don't allow (never Allow) and audited",
+            "title": "System Dialogs"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "tap_id: tapped when no element has the id; scroll_until: the text to scroll to (exact, or contains=true); wait_for_screen: the exact text the element (or any element) must show",
+            "title": "Text"
+          },
+          "timeout_s": {
+            "anyOf": [
+              {
+                "maximum": 60.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timeout S"
+          }
+        },
+        "required": [
+          "do"
+        ],
+        "title": "DoIn",
+        "type": "object"
+      },
+      "DraftIn": {
+        "properties": {
+          "name": {
+            "maxLength": 40,
+            "title": "Name",
+            "type": "string"
+          },
+          "patch": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "a permanent fix of the saved task `name`: {run: the failed run} or {}; the full gates and replay again, then live with the owner's OK",
+            "title": "Patch"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "steps": {
+            "additionalProperties": true,
+            "title": "Steps",
+            "type": "object"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          }
+        },
+        "required": [
+          "steps",
+          "name"
+        ],
+        "title": "DraftIn",
+        "type": "object"
+      },
+      "EnsureIn": {
+        "description": "Optional body of POST /phones/{name}/ensure. move=true rebuilds the phone on another host (owner only).",
+        "properties": {
+          "move": {
+            "default": false,
+            "title": "Move",
+            "type": "boolean"
+          },
+          "to": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "target host; default: the scheduler picks one other than the current host (may file a 'provision host' request)",
+            "title": "To"
+          }
+        },
+        "title": "EnsureIn",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "PlanIn": {
+        "properties": {
+          "continues": {
+            "default": false,
+            "description": "true: this revises your earlier plan on the phone even if it is finished or has been idle for 30 minutes (otherwise a new set_plan starts a fresh plan)",
+            "title": "Continues",
+            "type": "boolean"
+          },
+          "inputs": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "maxProperties": 8,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "values that change from run to run, name -> this run's value (a contact, an album): they become shortcut inputs and are never kept as text",
+            "title": "Inputs"
+          },
+          "note": {
+            "default": "",
+            "description": "optional: why the plan changed (a revision)",
+            "maxLength": 300,
+            "title": "Note",
+            "type": "string"
+          },
+          "recurring": {
+            "default": false,
+            "description": "true: this job was asked for on a schedule or as recurring (saved like save)",
+            "title": "Recurring",
+            "type": "boolean"
+          },
+          "save": {
+            "default": false,
+            "description": "true: when every step is done, save this job as a shortcut for the person's OK (without it, or recurring, nothing is recorded)",
+            "title": "Save",
+            "type": "boolean"
+          },
+          "steps": {
+            "description": "the upcoming steps: short plain-text items (at most 20, 120 characters each), or {text, status}; status pending|in_progress|done|failed|skipped",
+            "items": {},
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Steps",
+            "type": "array"
+          }
+        },
+        "required": [
+          "steps"
+        ],
+        "title": "PlanIn",
+        "type": "object"
+      },
+      "PlanUpdateIn": {
+        "properties": {
+          "updates": {
+            "description": "[{step: 1-based number, status}]",
+            "items": {},
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Updates",
+            "type": "array"
+          }
+        },
+        "required": [
+          "updates"
+        ],
+        "title": "PlanUpdateIn",
+        "type": "object"
+      },
+      "PrefIn": {
+        "properties": {
+          "auto_cleanup": {
+            "title": "Auto Cleanup",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "auto_cleanup"
+        ],
+        "title": "PrefIn",
+        "type": "object"
+      },
+      "PublishDraftIn": {
+        "properties": {
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "plan_sha": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "optional: refuse if the plan changed since read",
+            "title": "Plan Sha"
+          },
+          "time_limit_min": {
+            "anyOf": [
+              {
+                "maximum": 240.0,
+                "minimum": 5.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "the run-wide time backstop in minutes (5-240, default 60): a run that is still going is stopped; a dated walk ends cleanly before it and says more_to_fetch",
+            "title": "Time Limit Min"
+          }
+        },
+        "title": "PublishDraftIn",
+        "type": "object"
+      },
+      "PutIn": {
+        "properties": {
+          "data": {
+            "description": "the bytes, base64",
+            "maxLength": 955741,
+            "title": "Data",
+            "type": "string"
+          },
+          "dir": {
+            "description": "an allowlisted folder that exists, e.g. /sdcard/Pictures",
+            "maxLength": 512,
+            "title": "Dir",
+            "type": "string"
+          },
+          "keep": {
+            "default": false,
+            "description": "keep it on the phone (default: your own file, removed after the bot-file TTL, 24 h)",
+            "title": "Keep",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "a plain file name of an allowed type, e.g. menu.jpg",
+            "maxLength": 100,
+            "title": "Name",
+            "type": "string"
+          },
+          "sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-fA-F]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sha256"
+          }
+        },
+        "required": [
+          "dir",
+          "name",
+          "data"
+        ],
+        "title": "PutIn",
+        "type": "object"
+      },
+      "RenameIn": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "description": "YYYY-MM-DD, goes into {date}",
+            "maxLength": 10,
+            "title": "Date",
+            "type": "string"
+          },
+          "files": {
+            "additionalProperties": true,
+            "description": "file selector: {paths: [...]} | {dir, glob}; optional order, max",
+            "title": "Files",
+            "type": "object"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 20,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "lower-case word for {name} (default file)",
+            "title": "Name"
+          },
+          "pattern": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "new name without extension (default {date}_{name}_{nn})",
+            "title": "Pattern"
+          },
+          "preview": {
+            "default": false,
+            "description": "true: only the plan, nothing changes",
+            "title": "Preview",
+            "type": "boolean"
+          },
+          "start_nn": {
+            "anyOf": [
+              {
+                "maximum": 9999.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "highest NN already used; the first file gets +1",
+            "title": "Start Nn"
+          }
+        },
+        "required": [
+          "files",
+          "date"
+        ],
+        "title": "RenameIn",
+        "type": "object"
+      },
+      "ReplacePhoneIn": {
+        "additionalProperties": false,
+        "properties": {
+          "apply": {
+            "default": false,
+            "description": "false = a preview that changes nothing",
+            "title": "Apply",
+            "type": "boolean"
+          },
+          "from": {
+            "description": "the phone being replaced",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "From",
+            "type": "string"
+          },
+          "from_phone_id": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "only if the old phone is gone: the id its run state is keyed by",
+            "title": "From Phone Id"
+          },
+          "to": {
+            "description": "the phone that stands in for it",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "To",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "title": "ReplacePhoneIn",
+        "type": "object"
+      },
+      "ReportIn": {
+        "properties": {
+          "items": {
+            "items": {},
+            "maxItems": 1000,
+            "title": "Items",
+            "type": "array"
+          },
+          "note": {
+            "default": "",
+            "maxLength": 500,
+            "title": "Note",
+            "type": "string"
+          },
+          "outcome": {
+            "maxLength": 10,
+            "title": "Outcome",
+            "type": "string"
+          }
+        },
+        "required": [
+          "outcome"
+        ],
+        "title": "ReportIn",
+        "type": "object"
+      },
+      "ResumeIn": {
+        "properties": {
+          "from_step": {
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "From Step",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "from_step"
+        ],
+        "title": "ResumeIn",
+        "type": "object"
+      },
+      "RoutineIn": {
+        "additionalProperties": false,
+        "properties": {
+          "on": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "On runs it on its schedule; default On when it has a schedule",
+            "title": "On"
+          },
+          "schedule": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "description": "{cron, tz} (5-field cron; tz default Asia/Singapore) or null: no schedule (Run now only, always Off)",
+            "title": "Schedule"
+          },
+          "steps": {
+            "anyOf": [
+              {
+                "items": {},
+                "maxItems": 10,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "in order: [{shortcut, phone?, inputs?}]",
+            "title": "Steps"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          }
+        },
+        "title": "RoutineIn",
+        "type": "object"
+      },
+      "RoutineSwitch": {
+        "additionalProperties": false,
+        "properties": {
+          "on": {
+            "title": "On",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on"
+        ],
+        "title": "RoutineSwitch",
+        "type": "object"
+      },
+      "RunIn": {
+        "properties": {
+          "phone": {
+            "title": "Phone",
+            "type": "string"
+          },
+          "steps": {
+            "items": {},
+            "title": "Steps",
+            "type": "array"
+          }
+        },
+        "required": [
+          "phone",
+          "steps"
+        ],
+        "title": "RunIn",
+        "type": "object"
+      },
+      "SaveIn": {
+        "properties": {
+          "check": {
+            "default": true,
+            "description": "false: no background check",
+            "title": "Check",
+            "type": "boolean"
+          },
+          "goal": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "with recording and no steps: why it exists",
+            "title": "Goal"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "the phone the background check runs on (default: the shortcut's own phone)",
+            "title": "Phone"
+          },
+          "recording": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "a recording (record_stop): the list is built from it (steps omitted) or checked against it (steps given); a step whose screen or element was never seen refuses the save (409 recording_mismatch)",
+            "title": "Recording"
+          },
+          "steps": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Steps"
+          },
+          "success": {
+            "anyOf": [
+              {
+                "maxLength": 600,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "with recording and no steps: what success is",
+            "title": "Success"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          }
+        },
+        "title": "SaveIn",
+        "type": "object"
+      },
+      "SetDateIn": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "anyOf": [
+              {
+                "maxLength": 10,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "YYYY-MM-DD for every file (NN in selector order)",
+            "title": "Date"
+          },
+          "files": {
+            "additionalProperties": true,
+            "description": "file selector: {paths: [...]} | {dir, glob}; optional order, max",
+            "title": "Files",
+            "type": "object"
+          },
+          "from_name": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "the pattern the files were named with: date and NN from each name",
+            "title": "From Name"
+          },
+          "preview": {
+            "default": false,
+            "description": "true: only the times, nothing changes",
+            "title": "Preview",
+            "type": "boolean"
+          },
+          "start_nn": {
+            "anyOf": [
+              {
+                "maximum": 9999.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Nn"
+          },
+          "time": {
+            "anyOf": [
+              {
+                "maxLength": 11,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "HH:MM or HH:MM/HH:MM (default 12:00)",
+            "title": "Time"
+          },
+          "tz": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "+08:00 or a zone name (default UTC)",
+            "title": "Tz"
+          }
+        },
+        "required": [
+          "files"
+        ],
+        "title": "SetDateIn",
+        "type": "object"
+      },
+      "ShortcutRunIn": {
+        "additionalProperties": false,
+        "properties": {
+          "inputs": {
+            "additionalProperties": true,
+            "title": "Inputs",
+            "type": "object"
+          },
+          "mode": {
+            "anyOf": [
+              {
+                "enum": [
+                  "shadow",
+                  "live"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "accepted and ignored (Dec 9 2026): every run is real",
+            "title": "Mode"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "test_run": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "gone (Dec 9 2026): true is refused (410 no_test_runs); every run is real",
+            "title": "Test Run"
+          }
+        },
+        "title": "ShortcutRunIn",
+        "type": "object"
+      },
+      "ShortcutSettingsIn": {
+        "additionalProperties": false,
+        "properties": {
+          "bot": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "people only: the bot that gets the files (bot:<name>)",
+            "title": "Bot"
+          },
+          "catch_up": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "description": "{enabled, delay_min, max_per_day} or true/false: when a run ends with more_to_fetch, run again a few minutes later until caught up",
+            "title": "Catch Up"
+          },
+          "daily_cap": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "people only: at most this many runs of the shortcut in 24 h (1-200; null = the default, 20). Over it a run is refused with 429 daily_cap",
+            "title": "Daily Cap"
+          },
+          "goal": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal"
+          },
+          "inputs": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inputs"
+          },
+          "mode": {
+            "anyOf": [
+              {
+                "enum": [
+                  "shadow",
+                  "live"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "gone: accepted and ignored with a note; every run is real",
+            "title": "Mode"
+          },
+          "on": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "gone: accepted and ignored with a note; a routine has On/Off, a shortcut does not",
+            "title": "On"
+          },
+          "paused": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "gone: accepted and ignored with a note (a routine's Off is the only Off)",
+            "title": "Paused"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "quiet_windows": {
+            "anyOf": [
+              {
+                "items": {},
+                "maxItems": 4,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "\"HH:MM-HH:MM\": a routine's scheduled start and a catch-up run wait for the end of one (Run now does not)",
+            "title": "Quiet Windows"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "bots: why, shown to the person with an ask (new inputs wait for the person's OK)",
+            "title": "Reason"
+          },
+          "run_limit_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "people only: the run limit in minutes (5-240)",
+            "title": "Run Limit Min"
+          },
+          "schedule": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "gone: a routine runs a shortcut on a schedule (save_routine); a value is refused (422 schedules_are_routines), null changes nothing",
+            "title": "Schedule"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          }
+        },
+        "title": "ShortcutSettingsIn",
+        "type": "object"
+      },
+      "StartIn": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "phone": {
+            "maxLength": 80,
+            "title": "Phone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "phone"
+        ],
+        "title": "StartIn",
+        "type": "object"
+      },
+      "StopIn": {
+        "properties": {
+          "goal": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "why the shortcut exists, in plain words (at least 4 words)",
+            "title": "Goal"
+          },
+          "success": {
+            "anyOf": [
+              {
+                "maxLength": 600,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "what a good run ends with (at least 3 words)",
+            "title": "Success"
+          }
+        },
+        "title": "StopIn",
+        "type": "object"
+      },
+      "TryIn": {
+        "properties": {
+          "check_only": {
+            "default": false,
+            "description": "every problem at once; nothing runs, not counted as a dry run",
+            "title": "Check Only",
+            "type": "boolean"
+          },
+          "inputs": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inputs"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "the saved task this is for (counts dry runs per task)",
+            "title": "Name"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "needed unless check_only",
+            "title": "Phone"
+          },
+          "recording": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "check_only: also check every screen name and element of the list against this recording's screens (record_stop)",
+            "title": "Recording"
+          },
+          "side_effects": {
+            "default": false,
+            "description": "true: also run the steps that send, post, pay or delete (default: skipped, reported as skipped: side_effect)",
+            "title": "Side Effects",
+            "type": "boolean"
+          },
+          "steps": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Steps"
+          },
+          "wait": {
+            "default": 25,
+            "maximum": 50.0,
+            "minimum": 0.0,
+            "title": "Wait",
+            "type": "number"
+          }
+        },
+        "title": "TryIn",
+        "type": "object"
+      },
+      "UploadLinkIn": {
+        "properties": {
+          "bytes": {
+            "maximum": 2147483648.0,
+            "minimum": 1.0,
+            "title": "Bytes",
+            "type": "integer"
+          },
+          "dir": {
+            "maxLength": 512,
+            "title": "Dir",
+            "type": "string"
+          },
+          "keep": {
+            "default": false,
+            "title": "Keep",
+            "type": "boolean"
+          },
+          "name": {
+            "maxLength": 100,
+            "title": "Name",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-fA-F]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dir",
+          "name",
+          "bytes",
+          "sha256"
+        ],
+        "title": "UploadLinkIn",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "WaitChangeIn": {
+        "description": "screen_wait {changed_from}: wait until the screen differs from a stored look (screenlook.py).",
+        "properties": {
+          "intent": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intent"
+          },
+          "sig": {
+            "description": "a sig from look, screen_read {sig} or a verified action",
+            "maxLength": 40,
+            "pattern": "^sg_[0-9a-f]{16}$",
+            "title": "Sig",
+            "type": "string"
+          },
+          "timeout_s": {
+            "default": 10,
+            "maximum": 60.0,
+            "minimum": 1.0,
+            "title": "Timeout S",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sig"
+        ],
+        "title": "WaitChangeIn",
+        "type": "object"
+      },
+      "controlplane__app__GoalIn": {
+        "properties": {
+          "goal": {
+            "description": "the overall step in plain words (160 characters kept), e.g. 'Backing up Nov 22-28 Attendance photos, step 3/7: opening Nov 25'",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Goal",
+            "type": "string"
+          }
+        },
+        "required": [
+          "goal"
+        ],
+        "title": "GoalIn",
+        "type": "object"
+      },
+      "controlplane__botapi__LinkIn": {
+        "properties": {
+          "files": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "the shared file selector instead of path/paths: {paths: [...]} or {dir, glob} (+ order, max); several files -> one zip link",
+            "title": "Files"
+          },
+          "keep": {
+            "default": false,
+            "description": "keep your own downloads on the phone after this fetch (default: a file you downloaded yourself is deleted from the phone once fully fetched, unless your auto-cleanup is off)",
+            "title": "Keep",
+            "type": "boolean"
+          },
+          "path": {
+            "anyOf": [
+              {
+                "maxLength": 1024,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "one file: streamed as it is",
+            "title": "Path"
+          },
+          "paths": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 200,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "several files: one link that streams them as one zip (stored, not recompressed); each checked like path",
+            "title": "Paths"
+          }
+        },
+        "title": "LinkIn",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "The REST API a scoped bot uses. It is served on the bots network address only, NOT on botphone.app: the public hosts refuse bot tokens. Outside developers use the MCP tools (mcp-tools.json) at https://mcp.botphone.app/mcp. Authenticate with a short-lived bpa_ access token from the token endpoint. The Bot Phone name and logo are not licensed.",
+    "title": "Bot Phone bot API (bots-network API)",
+    "version": "1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/autosave-runs": {
+      "get": {
+        "operationId": "runs_api_v1_autosave_runs_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "The calling bot's own auto-save outcomes: shortcuts waiting for the person and recent runs with status and reason (no person data)",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/bot-auth/token": {
+      "post": {
+        "description": "OAuth 2.0 client credentials (RFC 6749 4.4): grant_type=client_credentials, the key id as client_id and the whole bpk_ key as client_secret (HTTP Basic or form). Optional scope. Every failure is 401 invalid_client.",
+        "operationId": "bot_auth_token",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "properties": {
+                  "client_id": {
+                    "type": "string"
+                  },
+                  "client_secret": {
+                    "type": "string"
+                  },
+                  "grant_type": {
+                    "const": "client_credentials"
+                  },
+                  "scope": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "grant_type"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "access_token": {
+                      "type": "string"
+                    },
+                    "expires_in": {
+                      "type": "integer"
+                    },
+                    "scope": {
+                      "type": "string"
+                    },
+                    "token_type": {
+                      "const": "Bearer"
+                    }
+                  },
+                  "required": [
+                    "access_token",
+                    "token_type",
+                    "expires_in"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Access token"
+          },
+          "401": {
+            "description": "invalid_client"
+          },
+          "429": {
+            "description": "slow_down; see Retry-After"
+          }
+        },
+        "security": [],
+        "summary": "Exchange a bot key for a short-lived access token"
+      }
+    },
+    "/bots/self/auto-cleanup": {
+      "put": {
+        "operationId": "self_pref_api_v1_bots_self_auto_cleanup_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrefIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Turn auto-cleanup of your own downloads off or on",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/bots/self/commands": {
+      "get": {
+        "operationId": "my_commands_api_v1_bots_self_commands_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "phone",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 60,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Phone"
+            }
+          },
+          {
+            "in": "query",
+            "name": "tool",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tool"
+            }
+          },
+          {
+            "in": "query",
+            "name": "since",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Since"
+            }
+          },
+          {
+            "in": "query",
+            "name": "before_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Before Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "failed_only",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Failed Only",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "list_my_commands: your own recent calls (bots only)",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/phones": {
+      "get": {
+        "operationId": "list_phones_api_v1_phones_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "List Phones",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/phones/{name}": {
+      "get": {
+        "operationId": "get_phone_api_v1_phones__name__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Get Phone",
+        "x-botphone-grant": "any"
+      }
+    },
+    "/phones/{name}/act": {
+      "post": {
+        "operationId": "act_api_v1_phones__name__act_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Tap, swipe, key, back, type text, launch or stop an app",
+        "x-botphone-grant": "*act"
+      }
+    },
+    "/phones/{name}/apps": {
+      "get": {
+        "operationId": "phone_apps_api_v1_phones__name__apps_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Apps installed on the phone (not Android's own)",
+        "x-botphone-grant": "apps"
+      }
+    },
+    "/phones/{name}/busy": {
+      "delete": {
+        "operationId": "busy_release_api_v1_phones__name__busy_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lease_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Lease Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "End your in-use lease on this phone",
+        "x-botphone-grant": "input"
+      },
+      "get": {
+        "operationId": "busy_list_api_v1_phones__name__busy_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Active in-use leases on this phone",
+        "x-botphone-grant": "any"
+      },
+      "post": {
+        "operationId": "busy_take_api_v1_phones__name__busy_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusyLeaseIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Mark the phone in use: deploys and host maintenance wait (take or renew)",
+        "x-botphone-grant": "input"
+      }
+    },
+    "/phones/{name}/clipboard": {
+      "get": {
+        "operationId": "clipboard_get_api_v1_phones__name__clipboard_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "The clipboard's text (bots: the owner's clipboard_read ability)",
+        "x-botphone-grant": "input"
+      },
+      "put": {
+        "operationId": "clipboard_set_api_v1_phones__name__clipboard_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClipIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Put text on the clipboard (bots: the owner's clipboard_write ability)",
+        "x-botphone-grant": "input"
+      }
+    },
+    "/phones/{name}/control": {
+      "get": {
+        "operationId": "control_status_api_v1_phones__name__control_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Can I control this phone now?",
+        "x-botphone-grant": "any"
+      }
+    },
+    "/phones/{name}/do": {
+      "post": {
+        "operationId": "do_api_v1_phones__name__do_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DoIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "A live step: scroll_until, wait_for_screen, tap_id or dismiss",
+        "x-botphone-grant": "input"
+      }
+    },
+    "/phones/{name}/ensure": {
+      "post": {
+        "operationId": "ensure_api_v1_phones__name__ensure_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/EnsureIn"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "B"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Ensure the phone is ready (rebuild from its recipe if needed)",
+        "x-botphone-grant": "ensure"
+      }
+    },
+    "/phones/{name}/files": {
+      "delete": {
+        "operationId": "delete_file_api_v1_phones__name__files_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "schema": {
+              "title": "Path",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Delete one file under an allowlisted folder",
+        "x-botphone-grant": "files.delete"
+      },
+      "get": {
+        "operationId": "list_files_api_v1_phones__name__files_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "dir",
+            "required": true,
+            "schema": {
+              "title": "Dir",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "depth",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "maximum": 4,
+              "minimum": 1,
+              "title": "Depth",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "hidden",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Hidden",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "List files under an allowlisted folder",
+        "x-botphone-grant": "files.read"
+      }
+    },
+    "/phones/{name}/files/content": {
+      "get": {
+        "operationId": "pull_api_v1_phones__name__files_content_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "schema": {
+              "title": "Path",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "keep",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Keep",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "application/octet-stream": {}
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Download one file (streamed)",
+        "x-botphone-grant": "files.read"
+      }
+    },
+    "/phones/{name}/files/download-link": {
+      "post": {
+        "operationId": "download_link_api_v1_phones__name__files_download_link_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/controlplane__botapi__LinkIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "One-time download ticket for one file",
+        "x-botphone-grant": "files.read"
+      }
+    },
+    "/phones/{name}/files/new": {
+      "get": {
+        "operationId": "new_files_api_v1_phones__name__files_new_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "dir",
+            "required": true,
+            "schema": {
+              "title": "Dir",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "since",
+            "required": true,
+            "schema": {
+              "minimum": 0,
+              "title": "Since",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "timeout_s",
+            "required": false,
+            "schema": {
+              "default": 30,
+              "maximum": 60,
+              "minimum": 0,
+              "title": "Timeout S",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "depth",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "maximum": 4,
+              "minimum": 1,
+              "title": "Depth",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Files that appeared in a folder since a time (waits for them)",
+        "x-botphone-grant": "files.read"
+      }
+    },
+    "/phones/{name}/files/put": {
+      "post": {
+        "operationId": "file_put_api_v1_phones__name__files_put_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Put a small file onto the phone (inline, base64)",
+        "x-botphone-grant": "files.edit"
+      }
+    },
+    "/phones/{name}/files/rename": {
+      "post": {
+        "operationId": "rename_files_api_v1_phones__name__files_rename_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Rename files on the phone by a pattern (file selector)",
+        "x-botphone-grant": "files.edit"
+      }
+    },
+    "/phones/{name}/files/set-date": {
+      "post": {
+        "operationId": "set_file_date_api_v1_phones__name__files_set_date_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetDateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Write the capture date into files on the phone (file selector)",
+        "x-botphone-grant": "files.edit"
+      }
+    },
+    "/phones/{name}/files/upload-link": {
+      "post": {
+        "operationId": "upload_link_api_v1_phones__name__files_upload_link_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UploadLinkIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "One-time upload link for a file onto the phone",
+        "x-botphone-grant": "files.edit"
+      }
+    },
+    "/phones/{name}/freeze": {
+      "post": {
+        "operationId": "freeze_api_v1_phones__name__freeze_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Freeze",
+        "x-botphone-grant": "lifecycle"
+      }
+    },
+    "/phones/{name}/goal": {
+      "post": {
+        "operationId": "bot_goal_api_v1_phones__name__goal_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/controlplane__app__GoalIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Say what you are doing overall (shown to the owner as your own words)",
+        "x-botphone-grant": "any"
+      }
+    },
+    "/phones/{name}/logs": {
+      "get": {
+        "operationId": "app_logs_api_v1_phones__name__logs_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "app",
+            "required": true,
+            "schema": {
+              "maxLength": 200,
+              "title": "App",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "level",
+            "required": false,
+            "schema": {
+              "default": "I",
+              "maxLength": 10,
+              "title": "Level",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "since",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Since"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 200,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "crashes",
+            "required": false,
+            "schema": {
+              "default": true,
+              "title": "Crashes",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "One app's log lines, crashes and ANRs (its own process only)",
+        "x-botphone-grant": "screen"
+      }
+    },
+    "/phones/{name}/look": {
+      "get": {
+        "operationId": "look_api_v1_phones__name__look_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "A look at the screen for 'did it change?' (sig)",
+        "x-botphone-grant": "screen"
+      }
+    },
+    "/phones/{name}/notifications": {
+      "get": {
+        "operationId": "notifications_api_v1_phones__name__notifications_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "app",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "App"
+            }
+          },
+          {
+            "description": "only those posted at or after this Unix time",
+            "in": "query",
+            "name": "since",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "only those posted at or after this Unix time",
+              "title": "Since"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "ongoing",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Ongoing",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "The phone's notifications (granted apps only, codes hidden)",
+        "x-botphone-grant": "screen"
+      }
+    },
+    "/phones/{name}/plan": {
+      "patch": {
+        "operationId": "bot_plan_update_api_v1_phones__name__plan_patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanUpdateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Mark steps of your plan pending, in_progress, done, failed or skipped",
+        "x-botphone-grant": "any"
+      },
+      "post": {
+        "operationId": "bot_plan_api_v1_phones__name__plan_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Post your plan: the upcoming steps as a checklist (a revision if one exists)",
+        "x-botphone-grant": "any"
+      }
+    },
+    "/phones/{name}/power-off": {
+      "post": {
+        "operationId": "power_off_api_v1_phones__name__power_off_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Power off",
+        "x-botphone-grant": "lifecycle"
+      }
+    },
+    "/phones/{name}/power-on": {
+      "post": {
+        "operationId": "power_on_api_v1_phones__name__power_on_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Turn on",
+        "x-botphone-grant": "lifecycle"
+      }
+    },
+    "/phones/{name}/restart": {
+      "post": {
+        "operationId": "restart_api_v1_phones__name__restart_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Restart",
+        "x-botphone-grant": "lifecycle"
+      }
+    },
+    "/phones/{name}/schedule": {
+      "get": {
+        "operationId": "list_schedule_api_v1_phones__name__schedule_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "List schedule windows",
+        "x-botphone-grant": "any"
+      }
+    },
+    "/phones/{name}/screenshot": {
+      "get": {
+        "operationId": "screenshot_api_v1_phones__name__screenshot_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_px",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 1568,
+                  "minimum": 160,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Px"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/png": {}
+            },
+            "description": "PNG screenshot"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Screenshot",
+        "x-botphone-grant": "screen"
+      }
+    },
+    "/phones/{name}/setup": {
+      "get": {
+        "operationId": "phone_setup_api_v1_phones__name__setup_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "The setup checklist of a phone made from a profile",
+        "x-botphone-grant": "any"
+      }
+    },
+    "/phones/{name}/ui": {
+      "get": {
+        "operationId": "ui_api_v1_phones__name__ui_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "default": "nodes",
+              "enum": [
+                "nodes",
+                "xml"
+              ],
+              "title": "Format",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sig",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Sig",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "observe",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Observe",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "UI dump (nodes or raw XML) and the current activity",
+        "x-botphone-grant": "screen"
+      }
+    },
+    "/phones/{name}/unfreeze": {
+      "post": {
+        "operationId": "unfreeze_api_v1_phones__name__unfreeze_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Unfreeze",
+        "x-botphone-grant": "lifecycle"
+      }
+    },
+    "/phones/{name}/wait-change": {
+      "post": {
+        "operationId": "wait_change_api_v1_phones__name__wait_change_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WaitChangeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Wait until the screen differs from a sig",
+        "x-botphone-grant": "screen"
+      }
+    },
+    "/replace/phone": {
+      "post": {
+        "operationId": "replace_phone_api_v1_replace_phone_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReplacePhoneIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Replace a phone (replace_phone): a preview of what moves, or, with apply, the shortcut and routine settings re-pointed and the run state copied to the new phone. People apply it; a bot with access to the new phone only asks (needs_approval)",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/routines": {
+      "get": {
+        "operationId": "list_routines_api_v1_routines_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Your routines (list_routines): name, schedule, On/Off, steps, last run",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/routines/{name}": {
+      "delete": {
+        "operationId": "delete_routine_api_v1_routines__name__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "reason",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Reason",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Delete a routine (delete_routine); its run history stays",
+        "x-botphone-grant": "account"
+      },
+      "get": {
+        "operationId": "get_routine_api_v1_routines__name__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "One routine with its last runs (get_routine)",
+        "x-botphone-grant": "account"
+      },
+      "patch": {
+        "operationId": "switch_routine_api_v1_routines__name__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoutineSwitch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Turn a routine On or Off (switch_routine)",
+        "x-botphone-grant": "account"
+      },
+      "put": {
+        "operationId": "save_routine_api_v1_routines__name__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "description": "* = create only (409 name_taken if the name exists)",
+            "in": "header",
+            "name": "if-none-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "* = create only (409 name_taken if the name exists)",
+              "title": "If-None-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoutineIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Save a routine (save_routine): create it or replace its steps / schedule",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/routines/{name}/runs": {
+      "post": {
+        "operationId": "run_routine_api_v1_routines__name__runs_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Run a routine now (run_routine): its steps in order, every run real",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/run-questions": {
+      "get": {
+        "operationId": "task_questions_api_v1_run_questions_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "wait",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 30,
+              "minimum": 0,
+              "title": "Wait",
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Open questions of saved-task runs (people: the Waiting for you inbox; bots: the ones asked to them)",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/runs": {
+      "get": {
+        "operationId": "list_runs_api_v1_runs_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "List Runs",
+        "x-botphone-grant": "account"
+      },
+      "post": {
+        "operationId": "start_run_api_v1_runs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Start Run",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/runs/{rid}": {
+      "get": {
+        "operationId": "get_run_api_v1_runs__rid__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rid",
+            "required": true,
+            "schema": {
+              "title": "Rid",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Get Run",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/runs/{rid}/steps/{idx}/artifact": {
+      "get": {
+        "operationId": "artifact_api_v1_runs__rid__steps__idx__artifact_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rid",
+            "required": true,
+            "schema": {
+              "title": "Rid",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "idx",
+            "required": true,
+            "schema": {
+              "title": "Idx",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Artifact",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/shortcut-drafts": {
+      "post": {
+        "operationId": "draft_api_v1_shortcut_drafts_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DraftIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Draft a saved task from a submitted step list",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/shortcut-drafts/{did}": {
+      "get": {
+        "operationId": "draft_get_api_v1_shortcut_drafts__did__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "did",
+            "required": true,
+            "schema": {
+              "title": "Did",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "wait",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 50,
+              "minimum": 0,
+              "title": "Wait",
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "One draft: plan, files, checks, replay result, next step",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/shortcut-drafts/{did}/check": {
+      "post": {
+        "operationId": "draft_check_api_v1_shortcut_drafts__did__check_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "did",
+            "required": true,
+            "schema": {
+              "title": "Did",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Clean replay of the draft on a phone (must reach its success check)",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/shortcut-drafts/{did}/discard": {
+      "post": {
+        "operationId": "draft_discard_api_v1_shortcut_drafts__did__discard_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "did",
+            "required": true,
+            "schema": {
+              "title": "Did",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Discard a draft",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/shortcut-drafts/{did}/publish": {
+      "post": {
+        "operationId": "draft_publish_api_v1_shortcut_drafts__did__publish_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "did",
+            "required": true,
+            "schema": {
+              "title": "Did",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishDraftIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Publish a draft that passed every check (bots and people)",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/shortcut-recordings": {
+      "post": {
+        "operationId": "start_api_v1_shortcut_recordings_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Start recording what you do on a phone (record_start): the screens you read and the actions that worked, kept 48 h, private to you",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/shortcut-recordings/{rid}": {
+      "delete": {
+        "operationId": "delete_api_v1_shortcut_recordings__rid__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rid",
+            "required": true,
+            "schema": {
+              "title": "Rid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Delete a recording",
+        "x-botphone-grant": "account"
+      },
+      "get": {
+        "operationId": "get_api_v1_shortcut_recordings__rid__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rid",
+            "required": true,
+            "schema": {
+              "title": "Rid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "A recording's steps and checks so far (what record_stop returns)",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/shortcut-recordings/{rid}/stop": {
+      "post": {
+        "operationId": "stop_api_v1_shortcut_recordings__rid__stop_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rid",
+            "required": true,
+            "schema": {
+              "title": "Rid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StopIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Stop recording and get the step list built from it, checked against the recorded screens (record_stop)",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/shortcut-results": {
+      "get": {
+        "operationId": "shortcut_runs_api_v1_shortcut_results_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "bot",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 80,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Bot"
+            }
+          },
+          {
+            "in": "query",
+            "name": "shortcut",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Shortcut"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 30,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Recent shortcut runs in plain words (the results feed); bot=, shortcut=",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/shortcut-runs": {
+      "get": {
+        "operationId": "task_runs_api_v1_shortcut_runs_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Your account's shortcut runs, newest first (Activity); schedule_id is null for one-off runs",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/shortcut-runs/{rid}": {
+      "get": {
+        "operationId": "run_result_api_v1_shortcut_runs__rid__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rid",
+            "required": true,
+            "schema": {
+              "title": "Rid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "wait",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 30,
+              "minimum": 0,
+              "title": "Wait",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "links",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Links",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "A run's status, questions, items and (links=true) signed download links",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/shortcut-runs/{rid}/asks/{qid}": {
+      "get": {
+        "operationId": "run_ask_api_v1_shortcut_runs__rid__asks__qid__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rid",
+            "required": true,
+            "schema": {
+              "title": "Rid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "qid",
+            "required": true,
+            "schema": {
+              "title": "Qid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "An open ask_bot question: what the phone shows, the rules and the sig to answer with (run_ask)",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/shortcut-runs/{rid}/asks/{qid}/screens/{name}": {
+      "get": {
+        "operationId": "run_ask_screen_api_v1_shortcut_runs__rid__asks__qid__screens__name__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rid",
+            "required": true,
+            "schema": {
+              "title": "Rid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "qid",
+            "required": true,
+            "schema": {
+              "title": "Qid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "pattern": "^(now|step_[0-9]{1,3})$",
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/png": {}
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "A screenshot of an open ask_bot question (now, or step_N for a step before it); never stored",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/shortcut-runs/{rid}/cancel": {
+      "post": {
+        "operationId": "task_cancel_api_v1_shortcut_runs__rid__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rid",
+            "required": true,
+            "schema": {
+              "title": "Rid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Cancel a run",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/shortcut-runs/{rid}/report": {
+      "post": {
+        "operationId": "run_report_api_v1_shortcut_runs__rid__report_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rid",
+            "required": true,
+            "schema": {
+              "title": "Rid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Handoff: report delivery per item (run_report)",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/shortcut-runs/{rid}/resume": {
+      "post": {
+        "operationId": "run_resume_api_v1_shortcut_runs__rid__resume_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rid",
+            "required": true,
+            "schema": {
+              "title": "Rid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResumeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "After a failed step (step_failed): resume the run from a step (run_resume)",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/shortcut-setting-requests": {
+      "get": {
+        "operationId": "setting_requests_api_v1_shortcut_setting_requests_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "pending",
+                    "approved",
+                    "denied",
+                    "stale",
+                    "expired",
+                    "superseded",
+                    "not_needed"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "in": "query",
+            "name": "shortcut",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 40,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Shortcut"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Bots' asks to change a shortcut's inputs; people: the account's, bots: their own",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/shortcuts": {
+      "get": {
+        "operationId": "list_shortcuts_api_v1_shortcuts_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Your shortcuts (list_shortcuts): settings, the routines that run them and last run",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/shortcuts/{name}": {
+      "delete": {
+        "operationId": "delete_shortcut_api_v1_shortcuts__name__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "reason",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Reason"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Delete a shortcut (delete_shortcut): soft, its versions, runs and audit stay. People: any of the account's; a bot: only one it holds manage on, and only once a person approves the ask (202 needs_approval + approve_url). Refused while it runs, is being checked, or a routine or composite runs it",
+        "x-botphone-grant": "account"
+      },
+      "get": {
+        "operationId": "get_shortcut_api_v1_shortcuts__name__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "history",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 0,
+              "title": "History",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "One shortcut (get_shortcut): settings, versions and history",
+        "x-botphone-grant": "account"
+      },
+      "patch": {
+        "operationId": "update_shortcut_api_v1_shortcuts__name__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShortcutSettingsIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Change a shortcut's settings (update_shortcut): phone, inputs, quiet_windows, catch_up, goal, title; bot, run_limit_min and daily_cap people only. Schedules are routines'; mode, on and paused are ignored",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/shortcuts/{name}/runs": {
+      "post": {
+        "operationId": "run_shortcut_api_v1_shortcuts__name__runs_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ShortcutRunIn"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "B"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Run a shortcut now (run_shortcut): with its settings, or on phone",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/shortcuts/{name}/save": {
+      "post": {
+        "operationId": "save_api_v1_shortcuts__name__save_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Save a shortcut in one step (save_shortcut): the static gates, then it is the shortcut's version at once; the check runs in the background (docs/shortcuts.md 19)",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/shortcuts/{name}/steps": {
+      "get": {
+        "operationId": "shortcut_steps_api_v1_shortcuts__name__steps_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "version",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Version"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "One version's saved step list (or composite) for the Steps view: read-only, the owner and that shortcut's bot; secret values hidden; with the previous version for the diff",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/shortcuts/{name}/withdraw": {
+      "post": {
+        "operationId": "withdraw_api_v1_shortcuts__name__withdraw_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Take back your own version of a shortcut that still waits for the person",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/step-tries": {
+      "post": {
+        "operationId": "task_try_api_v1_step_tries_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TryIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Dry run a step list (try_steps): gates, lint, one run from Home; nothing saved",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/step-tries/{tid}": {
+      "get": {
+        "operationId": "task_try_get_api_v1_step_tries__tid__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tid",
+            "required": true,
+            "schema": {
+              "title": "Tid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "wait",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 50,
+              "minimum": 0,
+              "title": "Wait",
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "plan",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Plan",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "A dry run's result (kept an hour)",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/whats-new": {
+      "get": {
+        "operationId": "whats_new_api_v1_whats_new_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "all",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "All",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "since",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 12,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Since"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "What's new in the tools since your last check (the whats_new tool)",
+        "x-botphone-grant": "account"
+      }
+    },
+    "/whoami": {
+      "get": {
+        "operationId": "whoami_api_v1_whoami_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Whoami",
+        "x-botphone-grant": "account"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "{origin}/api/v1",
+      "variables": {
+        "origin": {
+          "default": "http://bots-network-address"
+        }
+      }
+    }
+  ]
+}

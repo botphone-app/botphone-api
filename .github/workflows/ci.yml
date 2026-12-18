@@ -1,0 +1,36 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Schema drift check (SYNC.json hashes, structure, no keys or private hosts)
+        run: python3 scripts/check_schemas.py
+      - name: Tool index is current
+        run: python3 scripts/gen_tools_md.py --check
+      - name: Tests
+        run: python3 -m unittest discover -s tests
+      - name: DCO sign-off on every commit of the pull request
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --no-tags --depth=200 origin "$BASE" "$HEAD"
+          bad=0
+          for c in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            git log -1 --format=%B "$c" | grep -qiE '^Signed-off-by: .+ <.+@.+>$' || { echo "missing Signed-off-by: $c"; bad=1; }
+          done
+          exit $bad

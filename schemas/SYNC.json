@@ -1,0 +1,8 @@
+{
+  "generated_by": "bot-phone platform/controlplane/publicapi.py",
+  "note": "sha256sum lines for the generated files; edit them only through the server",
+  "sha256sum": [
+    "52f4f84c779935fc3b9d931e84ccca650c516440d3ea4712b779e3fd1eeed0bd  bot-api.openapi.json",
+    "6eace2ceff523b19db26719b021e26bf96459b513e1f088600c92afe858ff33d  mcp-tools.json"
+  ]
+}
